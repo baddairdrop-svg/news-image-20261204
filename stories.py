@@ -21,24 +21,24 @@ STORIES = [
      "Russian ballistic missiles hit Kyiv on Friday evening. "
      "Two killed; at least eleven wounded, the mayor said "
      "twelve including two 16-year-olds.",
-     "Why it matters: a second straight evening of strikes "
-     "keeps the capital under fire as winter deepens.",
+     "It was a second straight evening of strikes on the "
+     "capital as winter deepens.",
      "Reuters", "CONFIRMED", "kyiv", 30.5, 50.4),
     (2, 1, "S. ASIA", "Economy", "INDIA · CENTRAL BANK",
      "India Surprises With Half-Point Rate Rise to 6%",
      "The Reserve Bank lifted its repo rate to 6.00% on "
      "Friday, a second rise in two meetings as inflation "
      "breached 6%.",
-     "Why it matters: borrowing costs rise for 1.4 billion "
-     "people as the bank fights price pressures.",
+     "Borrowing costs now rise for 1.4 billion people as "
+     "the bank fights price pressures.",
      "Reuters", "OFFICIAL", "rbi", 77.2, 28.6),
     (3, 1, "SE ASIA", "Security", "INDONESIA · PAPUA",
      "Police Announce 62 Dead in Papua Unrest",
      "Police said Friday 62 had died across Papua in days "
      "of unrest, 39 in Wamena; 69 injured, 11,111 displaced. "
      "Cumulative toll.",
-     "Why it matters: the announcement is the first full "
-     "official count of the Papua violence.",
+     "It is the first full official count of the Papua "
+     "violence.",
      "Indonesian National Police (Polri)", "OFFICIAL",
      "papua", 138.9, -4.1),
     (4, 2, "E. ASIA", "Disaster", "CHINA · FUJIAN",
