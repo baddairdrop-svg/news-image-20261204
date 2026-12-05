@@ -353,11 +353,11 @@ def draw_masthead(cv):
               "Kyiv missiles · India 6% · Papua toll · Gaza window",
               "SERIF", 12.5, (198, 208, 224))
     rx = x + w - 12
-    draw_right(cv, rx, y + 10, "31 SOURCED STORIES", "SANSB", 13,
+    draw_right(cv, rx, y + 10, "44 SOURCED STORIES", "SANSB", 13,
                IVORY, tracking=1.2)
     draw_right(cv, rx, y + 28, "12 REGIONS · ALL DATED 4 DEC",
                "SANSB", 11, GOLD, tracking=1.0)
-    draw_right(cv, rx, y + 44, "13 drawn scenes + 18 pictograms",
+    draw_right(cv, rx, y + 44, "13 drawn scenes + 31 pictograms",
                "SANS", 10.5, (170, 182, 200))
     draw_right(cv, rx, y + 58, "Africa: no verified 4 Dec story",
                "SANS", 10.5, (170, 182, 200))
@@ -440,9 +440,9 @@ def draw_grid_card(cv, story, x, y, w, h):
     n, tier, region, field, kicker, headline, summary, why, \
         source, status, scene, lon, lat = story
     card_shell(cv, x, y, w, h)
-    draw_scene_clipped(cv, SCENES[scene], x + 3, y + 4, w - 6, 30)
-    num_badge(cv, x + 13, y + 14, n, r=9)
-    ty = y + 38
+    draw_scene_clipped(cv, SCENES[scene], x + 3, y + 4, w - 6, 28)
+    num_badge(cv, x + 13, y + 13, n, r=9)
+    ty = y + 36
     draw_text(cv, x + 7, ty, kicker, "SANSB", 9,
               REGION_COLOR[region], tracking=0.4)
     sw = text_width(status, "SANSB", 7.5) + 8
@@ -454,7 +454,7 @@ def draw_grid_card(cv, story, x, y, w, h):
     ty = draw_wrapped(cv, x + 7, ty, headline, "SERIFB", 11.5, NAVY,
                       w - 14, 13.5, max_lines=2)
     ty = draw_wrapped(cv, x + 7, ty + 1, why, "SANS", 9.5,
-                      NAVY2, w - 14, 11.5, max_lines=2)
+                      NAVY2, w - 14, 11, max_lines=2)
     draw_source_block(cv, x + 7, y + h - 21, source, 7.5, 10, 9.5)
 
 
@@ -464,10 +464,10 @@ def draw_also(cv, stories, x, y, w, h):
     cv.rect(D(x), D(y), D(w), D(2.5), NAVY)
     draw_text(cv, x + 9, y + 7, "ALSO ON FRIDAY 4 DECEMBER",
               "SANSB", 12.5, NAVY, tracking=1.0)
-    draw_right(cv, x + w - 9, y + 7, "18 more · each with its own "
+    draw_right(cv, x + w - 9, y + 7, "31 more · each with its own "
                "pictogram", "SANS", 9.5, SLATE)
-    col_w = (w - 18) / 2
-    rows = (len(stories) + 1) // 2
+    col_w = (w - 18) / 3
+    rows = (len(stories) + 2) // 3
     row_h = (h - 30) / rows
     for i, story in enumerate(stories):
         n, tier, region, field, kicker, headline, summary, why, \
@@ -477,11 +477,11 @@ def draw_also(cv, stories, x, y, w, h):
         cx = x + 9 + col * col_w
         cy = y + 27 + row * row_h
         if row:
-            cv.rect(D(cx), D(cy - 3), D(col_w - 8), D(0.8),
+            cv.rect(D(cx), D(cy - 2.5), D(col_w - 8), D(0.8),
                     (228, 222, 204))
-        draw_scene_clipped(cv, PICTOS[scene], cx, cy + 1, 30, 22)
-        draw_text(cv, cx + 34, cy, f"{n}.", "SANSB", 10, RED)
-        tx = cx + 52
+        draw_scene_clipped(cv, PICTOS[scene], cx, cy + 1, 26, 20)
+        draw_text(cv, cx + 30, cy, f"{n}.", "SANSB", 9.5, RED)
+        tx = cx + 46
         draw_text(cv, tx, cy - 1, kicker + " · " + region, "SANSB",
                   7.5, REGION_COLOR[region])
         sw = text_width(status, "SANSB", 7.5) + 8
@@ -490,18 +490,19 @@ def draw_also(cv, stories, x, y, w, h):
                 STATUS_COLOR[status])
         draw_text(cv, chip_x + 3.5, cy - 0.5, status, "SANSB", 7.5,
                   CHIP_INK)
-        draw_text(cv, tx, cy + 10, headline, "SANSB", 10, NAVY)
-        sx = draw_text(cv, tx, cy + 20, "SOURCE", "SANSB", 7.5,
+        draw_text(cv, tx, cy + 9, headline, "SANSB", 9.5, NAVY)
+        sx = draw_text(cv, tx, cy + 19, "SOURCE", "SANSB", 7,
                        GOLD_DARK)
-        draw_text(cv, sx + 4, cy + 20, source, "SANSB", 7.5, NAVY2)
+        draw_text(cv, sx + 4, cy + 19, source, "SANSB", 7, NAVY2)
 
 
 def map_pin(cv, px, py, n):
-    cv.circle(D(px), D(py), D(7), NAVY)
-    cv.ring(D(px), D(py), D(7), GOLD, thick=D(1.2))
+    cv.circle(D(px), D(py), D(6), NAVY)
+    cv.ring(D(px), D(py), D(6), GOLD, thick=D(1.1))
     s = str(n)
-    w = text_width(s, "SANSB", 8)
-    draw_text(cv, px - w / 2, py - 4.5, s, "SANSB", 8, IVORY)
+    size = 8 if n < 10 else 7
+    w = text_width(s, "SANSB", size)
+    draw_text(cv, px - w / 2, py - 4, s, "SANSB", size, IVORY)
 
 
 def draw_map_panel(cv, stories, x, y, w, h):
@@ -510,8 +511,8 @@ def draw_map_panel(cv, stories, x, y, w, h):
     cv.rect(D(x), D(y), D(w), D(2.5), NAVY)
     draw_text(cv, x + 9, y + 7, "WHERE IT HAPPENED", "SANSB", 12.5,
               NAVY, tracking=1.0)
-    draw_right(cv, x + w - 9, y + 7, "pins = story numbers", "SANS",
-               9.5, SLATE)
+    draw_right(cv, x + w - 9, y + 7, "pins = numbers", "SANS",
+               8.5, SLATE)
     draw_world_map(cv, x + 8, y + 26, w - 16, h - 64, stories, map_pin)
     ly = y + h - 32
     draw_text(cv, x + 9, ly, "Africa: no verified 4 Dec story.",
@@ -554,7 +555,7 @@ def draw_footer(cv):
                        (213, 220, 232))
         cx += 18
     draw_right(cv, 1010, ly + 2,
-               "All 31 dated Fri 4 Dec 2026 · original drawings, "
+               "All 44 dated Fri 4 Dec 2026 · original drawings, "
                "not photos",
                "SANS", 9.5, GOLD)
 
@@ -578,10 +579,10 @@ def main():
     for i, story in enumerate(grid):
         row, col = divmod(i, 5)
         draw_grid_card(cv, story, 14 + col * (gw + 9),
-                       376 + row * 124, gw, 124)
+                       376 + row * 120, gw, 120)
 
-    draw_map_panel(cv, STORIES, 14, 624, 300, 316)
-    draw_also(cv, also, 322, 624, 688, 316)
+    draw_map_panel(cv, STORIES, 14, 616, 252, 324)
+    draw_also(cv, also, 274, 616, 736, 324)
     draw_region_bar(cv, 944)
     draw_footer(cv)
 

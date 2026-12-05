@@ -609,6 +609,167 @@ def picto_nasa(cv, x, y, w, h):
             D(y + h * 0.38), (246, 198, 84), thick=D(1))
 
 
+def picto_athlete(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (214, 64, 56))
+    cv.rect(D(x), D(y + h * 0.78), D(w), D(h * 0.06), (246, 244, 238))
+    cv.rect(D(x), D(y + h * 0.88), D(w), D(h * 0.06), (246, 244, 238))
+    person(cv, x + w * 0.42, y + h * 0.74, h * 0.58, (246, 244, 238))
+    cv.circle(D(x + w * 0.72), D(y + h * 0.3), D(h * 0.11),
+              (246, 198, 84))
+
+
+def picto_envoy(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (36, 48, 78))
+    cv.rect(D(x + w * 0.16), D(y + h * 0.28), D(w * 0.68), D(h * 0.46),
+            (246, 244, 238))
+    cv.poly([(D(x + w * 0.16), D(y + h * 0.28)),
+             (D(x + w * 0.5), D(y + h * 0.56)),
+             (D(x + w * 0.84), D(y + h * 0.28))], (214, 180, 92))
+    cv.circle(D(x + w * 0.5), D(y + h * 0.58), D(h * 0.09),
+              (184, 58, 50))
+
+
+def picto_factory(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (208, 220, 232))
+    cv.rect(D(x + w * 0.14), D(y + h * 0.52), D(w * 0.72), D(h * 0.36),
+            (70, 84, 108))
+    cv.rect(D(x + w * 0.22), D(y + h * 0.22), D(w * 0.1), D(h * 0.3),
+            (90, 104, 128))
+    cv.rect(D(x + w * 0.44), D(y + h * 0.22), D(w * 0.1), D(h * 0.3),
+            (90, 104, 128))
+    cloud_puffs(cv, x + w * 0.36, y + h * 0.16, h * 0.1,
+                (150, 158, 170))
+    for wx in (0.24, 0.42, 0.6):
+        cv.rect(D(x + w * wx), D(y + h * 0.62), D(w * 0.1),
+                D(h * 0.14), (246, 198, 84))
+
+
+def picto_pylon(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (188, 220, 240))
+    cx = x + w * 0.5
+    cv.line(D(cx - w * 0.2), D(y + h * 0.9), D(cx), D(y + h * 0.16),
+            (60, 70, 90), thick=D(1.4))
+    cv.line(D(cx + w * 0.2), D(y + h * 0.9), D(cx), D(y + h * 0.16),
+            (60, 70, 90), thick=D(1.4))
+    cv.line(D(cx - w * 0.3), D(y + h * 0.3), D(cx + w * 0.3),
+            D(y + h * 0.3), (60, 70, 90), thick=D(1.4))
+    cv.line(D(cx - w * 0.24), D(y + h * 0.5), D(cx + w * 0.24),
+            D(y + h * 0.5), (60, 70, 90), thick=D(1.4))
+    cv.line(D(x + w * 0.04), D(y + h * 0.2), D(cx - w * 0.3),
+            D(y + h * 0.3), (246, 198, 84), thick=D(1.2))
+    cv.line(D(cx + w * 0.3), D(y + h * 0.3), D(x + w * 0.96),
+            D(y + h * 0.2), (246, 198, 84), thick=D(1.2))
+
+
+def picto_shield(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (36, 48, 78))
+    cv.poly([(D(x + w * 0.5), D(y + h * 0.12)),
+             (D(x + w * 0.78), D(y + h * 0.22)),
+             (D(x + w * 0.78), D(y + h * 0.52)),
+             (D(x + w * 0.5), D(y + h * 0.88)),
+             (D(x + w * 0.22), D(y + h * 0.52)),
+             (D(x + w * 0.22), D(y + h * 0.22))], (214, 180, 92))
+    cv.poly([(D(x + w * 0.36), D(y + h * 0.48)),
+             (D(x + w * 0.47), D(y + h * 0.6)),
+             (D(x + w * 0.66), D(y + h * 0.36))], (36, 48, 78))
+
+
+def picto_camp(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (232, 214, 180))
+    tent_row(cv, x + w * 0.08, y + h * 0.62, w * 0.84, (120, 90, 60),
+             roof=(184, 58, 50))
+    cv.poly([(D(x), D(y + h * 0.84)), (D(x + w * 0.5), D(y + h * 0.78)),
+             (D(x + w), D(y + h * 0.84)), (D(x + w), D(y + h)),
+             (D(x), D(y + h))], (110, 160, 190))
+
+
+def picto_megaphone(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (244, 232, 208))
+    cv.poly([(D(x + w * 0.18), D(y + h * 0.42)),
+             (D(x + w * 0.62), D(y + h * 0.2)),
+             (D(x + w * 0.62), D(y + h * 0.66)),
+             (D(x + w * 0.18), D(y + h * 0.56))], (184, 58, 50))
+    cv.rect(D(x + w * 0.24), D(y + h * 0.54), D(w * 0.1), D(h * 0.3),
+            (60, 60, 66))
+    for ry in (0.3, 0.44, 0.58):
+        cv.line(D(x + w * 0.72), D(y + h * ry), D(x + w * 0.9),
+                D(y + h * (ry - 0.06)), (214, 180, 92), thick=D(1.4))
+
+
+def picto_virus(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (214, 230, 246))
+    cx, cy = x + w * 0.5, y + h * 0.5
+    for dx, dy in ((0, -0.34), (0.24, -0.24), (0.34, 0), (0.24, 0.24),
+                   (0, 0.34), (-0.24, 0.24), (-0.34, 0), (-0.24, -0.24)):
+        cv.line(D(cx), D(cy), D(cx + w * dx), D(cy + h * dy),
+                (184, 58, 50), thick=D(1.4))
+        cv.circle(D(cx + w * dx), D(cy + h * dy), D(h * 0.06),
+                  (184, 58, 50))
+    cv.circle(D(cx), D(cy), D(h * 0.2), (214, 100, 90))
+
+
+def picto_gavel(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (52, 44, 36))
+    cv.poly([(D(x + w * 0.3), D(y + h * 0.18)),
+             (D(x + w * 0.62), D(y + h * 0.3)),
+             (D(x + w * 0.54), D(y + h * 0.48)),
+             (D(x + w * 0.22), D(y + h * 0.36))], (160, 110, 60))
+    cv.line(D(x + w * 0.42), D(y + h * 0.4), D(x + w * 0.66),
+            D(y + h * 0.66), (120, 80, 44), thick=D(2.2))
+    cv.rect(D(x + w * 0.16), D(y + h * 0.8), D(w * 0.68), D(h * 0.1),
+            (214, 180, 92))
+
+
+def picto_handshake(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (188, 220, 240))
+    person(cv, x + w * 0.26, y + h * 0.78, h * 0.56, (36, 48, 78))
+    person(cv, x + w * 0.74, y + h * 0.78, h * 0.56, (184, 58, 50))
+    cv.rect(D(x + w * 0.34), D(y + h * 0.44), D(w * 0.32), D(h * 0.1),
+            (246, 198, 84))
+    cv.circle(D(x + w * 0.5), D(y + h * 0.49), D(h * 0.08),
+              (246, 198, 84))
+
+
+def picto_submarine(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (36, 60, 96))
+    cv.ellipse(D(x + w * 0.5), D(y + h * 0.58), D(w * 0.38),
+               D(h * 0.17), (30, 36, 48))
+    cv.rect(D(x + w * 0.42), D(y + h * 0.3), D(w * 0.16), D(h * 0.16),
+            (30, 36, 48))
+    cv.line(D(x + w * 0.5), D(y + h * 0.3), D(x + w * 0.5),
+            D(y + h * 0.16), (246, 244, 238), thick=D(1.4))
+    cv.line(D(x + w * 0.5), D(y + h * 0.16), D(x + w * 0.62),
+            D(y + h * 0.16), (246, 244, 238), thick=D(1.4))
+    for px in (0.34, 0.5, 0.66):
+        cv.circle(D(x + w * px), D(y + h * 0.58), D(h * 0.045),
+                  (246, 198, 84))
+
+
+def picto_dome(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (232, 222, 198))
+    cv.circle(D(x + w * 0.5), D(y + h * 0.52), D(h * 0.3),
+              (150, 160, 176))
+    cv.rect(D(x + w * 0.14), D(y + h * 0.52), D(w * 0.72), D(h * 0.36),
+            (232, 222, 198))
+    cv.rect(D(x + w * 0.2), D(y + h * 0.56), D(w * 0.6), D(h * 0.3),
+            (246, 244, 238))
+    cv.rect(D(x + w * 0.485), D(y + h * 0.08), D(w * 0.03), D(h * 0.18),
+            (214, 180, 92))
+    cv.rect(D(x + w * 0.43), D(y + h * 0.14), D(w * 0.14), D(h * 0.04),
+            (214, 180, 92))
+
+
+def picto_mayor(cv, x, y, w, h):
+    picto_frame(cv, x, y, w, h, (214, 230, 246))
+    portico(cv, x + w * 0.12, y + h * 0.3, w * 0.76, h * 0.56,
+            (246, 244, 238))
+    cv.rect(D(x + w * 0.485), D(y + h * 0.06), D(1.5), D(h * 0.2),
+            (90, 90, 90))
+    cv.rect(D(x + w * 0.5), D(y + h * 0.06), D(w * 0.2), D(h * 0.1),
+            (70, 130, 190))
+    cv.rect(D(x), D(y + h * 0.88), D(w), D(h * 0.12), (120, 160, 120))
+
+
 SCENES = {
     "kyiv": scene_kyiv, "rbi": scene_rbi, "papua": scene_papua,
     "tunnel": scene_tunnel, "gaza": scene_gaza, "eu": scene_eu,
@@ -626,6 +787,13 @@ PICTOS = {
     "parliament": picto_parliament, "border": picto_border,
     "kinmen": picto_kinmen, "march": picto_march,
     "fiji": picto_fiji, "un": picto_un, "nasa": picto_nasa,
+    "athlete": picto_athlete, "envoy": picto_envoy,
+    "factory": picto_factory, "pylon": picto_pylon,
+    "shield": picto_shield, "camp": picto_camp,
+    "megaphone": picto_megaphone, "virus": picto_virus,
+    "gavel": picto_gavel, "handshake": picto_handshake,
+    "submarine": picto_submarine, "dome": picto_dome,
+    "mayor": picto_mayor,
 }
 
 
