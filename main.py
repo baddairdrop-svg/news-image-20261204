@@ -374,17 +374,29 @@ STATS = [
 
 
 def draw_stats(cv):
-    x, y, w, h = 14, 102, 996, 36
+    x, y, w, h = 14, 102, 996, 30
     cv.rect(D(x), D(y), D(w), D(h), IVORY)
     cv.frame(D(x), D(y), D(w), D(h), CARD_LINE, thick=D(1))
     cell = w / 6
     for i, (big, small) in enumerate(STATS):
         cx = x + i * cell
         if i:
-            cv.rect(D(cx), D(y + 5), D(1), D(h - 10), CARD_LINE)
-        draw_centered(cv, cx + cell / 2, y + 3, big, "SERIFB", 17, RED)
-        draw_centered(cv, cx + cell / 2, y + 23, small, "SANSB", 8.5,
+            cv.rect(D(cx), D(y + 4), D(1), D(h - 8), CARD_LINE)
+        draw_centered(cv, cx + cell / 2, y + 2, big, "SERIFB", 15, RED)
+        draw_centered(cv, cx + cell / 2, y + 19, small, "SANSB", 8.5,
                       SLATE_DARK)
+
+
+def draw_timeline(cv):
+    x, y, w, h = 14, 134, 996, 16
+    cv.rect(D(x), D(y), D(w), D(h), NAVY)
+    tx = draw_text(cv, x + 9, y + 3.5, "FRIDAY IN UTC", "SANSB", 9.5,
+                   GOLD, tracking=1.0)
+    items = ("04:30 RBI rate rise", "04:50 Papua toll announced",
+             "13:30 US payrolls", "15:50 Fujian tunnel fire",
+             "19:33 Bolton sentenced", "ALL DAY Italy strike")
+    draw_text(cv, tx + 14, y + 3.5, "  ·  ".join(items), "SANSB",
+              9.5, PAPER)
 
 
 def draw_scene_clipped(cv, fn, x, y, w, h):
@@ -403,9 +415,9 @@ def draw_hero(cv, story, x, y, w, h):
     n, tier, region, field, kicker, headline, summary, why, \
         source, status, scene, lon, lat = story
     card_shell(cv, x, y, w, h)
-    draw_scene_clipped(cv, SCENES[scene], x + 3, y + 4, w - 6, 68)
-    num_badge(cv, x + 16, y + 17, n)
-    ty = y + 76
+    draw_scene_clipped(cv, SCENES[scene], x + 3, y + 4, w - 6, 58)
+    num_badge(cv, x + 16, y + 15, n)
+    ty = y + 66
     draw_text(cv, x + 9, ty, kicker, "SANSB", 11,
               REGION_COLOR[region], tracking=0.7)
     sw = text_width(status, "SANSB", 10) + 10
@@ -419,8 +431,8 @@ def draw_hero(cv, story, x, y, w, h):
     ty += 3
     cv.rect(D(x + 9), D(ty), D(3), D(26), RED)
     draw_wrapped(cv, x + 16, ty, why, "SERIF", 10, NAVY2,
-                 w - 25, 12.5, max_lines=2)
-    draw_source_block(cv, x + 9, y + h - 31, source, 9, 12.5, 11.5)
+                 w - 25, 12, max_lines=2)
+    draw_source_block(cv, x + 9, y + h - 29, source, 9, 12.5, 11.5)
 
 
 def draw_grid_card(cv, story, x, y, w, h):
@@ -550,6 +562,7 @@ def main():
     cv = Canvas(CW, CH, PAPER)
     draw_masthead(cv)
     draw_stats(cv)
+    draw_timeline(cv)
 
     heroes = [s for s in STORIES if s[1] == 1]
     grid = [s for s in STORIES if s[1] == 2]
@@ -557,7 +570,7 @@ def main():
 
     hw = (996 - 24) / 3
     for i, story in enumerate(heroes):
-        draw_hero(cv, story, 14 + i * (hw + 12), 142, hw, 232)
+        draw_hero(cv, story, 14 + i * (hw + 12), 154, hw, 220)
 
     gw = (996 - 36) / 5
     for i, story in enumerate(grid):
