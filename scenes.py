@@ -871,19 +871,19 @@ def lonlat_to_xy(lon, lat, x, y, w, h):
 
 
 def draw_world_map(cv, x, y, w, h, stories, pin_fn):
-    cv.rect(D(x), D(y), D(w), D(h), (216, 232, 242))
-    cv.frame(D(x), D(y), D(w), D(h), (150, 170, 190), thick=D(1))
+    cv.rect(D(x), D(y), D(w), D(h), (18, 38, 66))
+    cv.frame(D(x), D(y), D(w), D(h), (90, 110, 140), thick=D(1))
     for gx in range(1, 6):
         lx = x + w * gx / 6
-        cv.line(D(lx), D(y), D(lx), D(y + h), (196, 216, 230),
+        cv.line(D(lx), D(y), D(lx), D(y + h), (45, 80, 120),
                 thick=D(0.8))
     for gy in range(1, 3):
         ly = y + h * gy / 3
-        cv.line(D(x), D(ly), D(x + w), D(ly), (196, 216, 230),
+        cv.line(D(x), D(ly), D(x + w), D(ly), (45, 80, 120),
                 thick=D(0.8))
     for poly in CONTINENTS:
         pts = [lonlat_to_xy(lon, lat, x, y, w, h) for lon, lat in poly]
-        cv.poly([(D(px), D(py)) for px, py in pts], (150, 186, 150))
+        cv.poly([(D(px), D(py)) for px, py in pts], (70, 150, 90))
     for story in stories:
         n = story[0]
         lon, lat = story[11], story[12]

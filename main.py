@@ -51,19 +51,23 @@ STATUS_COLOR = {
 }
 
 REGION_COLOR = {
-    "MID-EAST": (196, 128, 32),
-    "E. EUROPE": (52, 104, 186),
-    "W. EUROPE": (70, 124, 204),
-    "N. EUROPE": (46, 150, 190),
-    "N. AMERICA": (52, 124, 196),
-    "S. AMERICA": (46, 150, 100),
-    "S. ASIA": (200, 92, 110),
-    "E. ASIA": (210, 76, 96),
-    "SE ASIA": (36, 150, 140),
-    "OCEANIA": (60, 140, 200),
-    "GLOBAL": (160, 128, 40),
-    "SPACE": (120, 100, 190),
+    "MID-EAST": (232, 160, 60),
+    "E. EUROPE": (96, 160, 240),
+    "W. EUROPE": (110, 170, 250),
+    "N. EUROPE": (80, 190, 230),
+    "N. AMERICA": (100, 170, 240),
+    "S. AMERICA": (80, 200, 140),
+    "S. ASIA": (240, 130, 150),
+    "E. ASIA": (245, 110, 130),
+    "SE ASIA": (70, 200, 185),
+    "OCEANIA": (100, 180, 240),
+    "GLOBAL": (220, 180, 80),
+    "SPACE": (170, 150, 240),
 }
+
+BODY_LIGHT = (198, 208, 224)
+BODY_LIGHT2 = (222, 228, 240)
+PANEL_LINE = (55, 75, 105)
 
 
 def D(v):
@@ -328,17 +332,16 @@ def status_chip(cv, x, y, status, size=10.5):
 
 
 def num_badge(cv, x, y, n, r=11):
-    cv.circle(D(x), D(y), D(r), NAVY)
-    cv.ring(D(x), D(y), D(r), GOLD, thick=D(1.4))
+    cv.circle(D(x), D(y), D(r), GOLD)
+    cv.ring(D(x), D(y), D(r), NAVY, thick=D(1.2))
     s = str(n)
     w = text_width(s, "SANSB", 11)
-    draw_text(cv, x - w / 2, y - 6.5, s, "SANSB", 11, IVORY)
+    draw_text(cv, x - w / 2, y - 6.5, s, "SANSB", 11, NAVY)
 
 
 def card_shell(cv, x, y, w, h):
-    cv.rect(D(x), D(y), D(w), D(h), IVORY)
-    cv.frame(D(x), D(y), D(w), D(h), CARD_LINE, thick=D(1))
-    cv.rect(D(x), D(y), D(w), D(2.5), NAVY)
+    cv.rect(D(x), D(y), D(w), D(h), NAVY2)
+    cv.frame(D(x), D(y), D(w), D(h), GOLD, thick=D(1.2))
 
 
 def draw_masthead(cv):
@@ -375,16 +378,17 @@ STATS = [
 
 def draw_stats(cv):
     x, y, w, h = 14, 102, 996, 30
-    cv.rect(D(x), D(y), D(w), D(h), IVORY)
-    cv.frame(D(x), D(y), D(w), D(h), CARD_LINE, thick=D(1))
+    cv.rect(D(x), D(y), D(w), D(h), NAVY2)
+    cv.frame(D(x), D(y), D(w), D(h), GOLD, thick=D(1))
     cell = w / 6
     for i, (big, small) in enumerate(STATS):
         cx = x + i * cell
         if i:
-            cv.rect(D(cx), D(y + 4), D(1), D(h - 8), CARD_LINE)
-        draw_centered(cv, cx + cell / 2, y + 2, big, "SERIFB", 15, RED)
+            cv.rect(D(cx), D(y + 4), D(1), D(h - 8), PANEL_LINE)
+        draw_centered(cv, cx + cell / 2, y + 2, big, "SERIFB", 15,
+                      GOLD)
         draw_centered(cv, cx + cell / 2, y + 19, small, "SANSB", 8.5,
-                      SLATE_DARK)
+                      BODY_LIGHT)
 
 
 def draw_timeline(cv):
@@ -407,9 +411,9 @@ def draw_scene_clipped(cv, fn, x, y, w, h):
 
 
 def draw_source_block(cv, x, y, source, label_size, name_size, gap):
-    draw_text(cv, x, y, "SOURCE", "SANSB", label_size, GOLD_DARK,
+    draw_text(cv, x, y, "SOURCE", "SANSB", label_size, GOLD,
               tracking=1.2)
-    draw_text(cv, x, y + gap, source, "SANSB", name_size, NAVY2)
+    draw_text(cv, x, y + gap, source, "SANSB", name_size, IVORY)
 
 
 def draw_hero(cv, story, x, y, w, h):
@@ -424,14 +428,14 @@ def draw_hero(cv, story, x, y, w, h):
     sw = text_width(status, "SANSB", 10) + 10
     status_chip(cv, x + w - sw - 8, ty - 1, status, size=10)
     ty += 16
-    ty = draw_wrapped(cv, x + 9, ty, headline, "SERIFB", 18, NAVY,
+    ty = draw_wrapped(cv, x + 9, ty, headline, "SERIFB", 18, IVORY,
                       w - 18, 20.5, max_lines=3)
     ty += 2
     ty = draw_wrapped(cv, x + 9, ty, summary, "SANS", 10.5,
-                      SLATE_DARK, w - 18, 13.5, max_lines=3)
+                      BODY_LIGHT, w - 18, 13.5, max_lines=3)
     ty += 3
     cv.rect(D(x + 9), D(ty), D(3), D(26), RED)
-    draw_wrapped(cv, x + 16, ty, why, "SERIF", 10, NAVY2,
+    draw_wrapped(cv, x + 16, ty, why, "SERIF", 10, BODY_LIGHT2,
                  w - 25, 12, max_lines=2)
     draw_source_block(cv, x + 9, y + h - 29, source, 9, 12.5, 11.5)
 
@@ -451,21 +455,20 @@ def draw_grid_card(cv, story, x, y, w, h):
     draw_text(cv, x + w - sw - 2, ty + 0.5, status, "SANSB", 7.5,
               CHIP_INK)
     ty += 12
-    ty = draw_wrapped(cv, x + 7, ty, headline, "SERIFB", 11.5, NAVY,
+    ty = draw_wrapped(cv, x + 7, ty, headline, "SERIFB", 11.5, IVORY,
                       w - 14, 13.5, max_lines=2)
     ty = draw_wrapped(cv, x + 7, ty + 1, why, "SANS", 9.5,
-                      NAVY2, w - 14, 11, max_lines=2)
+                      BODY_LIGHT, w - 14, 11, max_lines=2)
     draw_source_block(cv, x + 7, y + h - 21, source, 7.5, 10, 9.5)
 
 
 def draw_also(cv, stories, x, y, w, h):
-    cv.rect(D(x), D(y), D(w), D(h), IVORY)
-    cv.frame(D(x), D(y), D(w), D(h), CARD_LINE, thick=D(1))
-    cv.rect(D(x), D(y), D(w), D(2.5), NAVY)
+    cv.rect(D(x), D(y), D(w), D(h), NAVY2)
+    cv.frame(D(x), D(y), D(w), D(h), GOLD, thick=D(1.2))
     draw_text(cv, x + 9, y + 7, "ALSO ON FRIDAY 4 DECEMBER",
-              "SANSB", 12.5, NAVY, tracking=1.0)
+              "SANSB", 12.5, GOLD, tracking=1.0)
     draw_right(cv, x + w - 9, y + 7, "31 more · each with its own "
-               "pictogram", "SANS", 9.5, SLATE)
+               "pictogram", "SANS", 9.5, (170, 182, 200))
     col_w = (w - 18) / 3
     total = len(stories)
     base = total // 3
@@ -481,9 +484,12 @@ def draw_also(cv, stories, x, y, w, h):
         cy = y + 26 + row * row_h
         if row:
             cv.rect(D(cx), D(cy - 1.6), D(col_w - 8), D(0.8),
-                    (228, 222, 204))
-        draw_scene_clipped(cv, PICTOS[scene], cx, cy + 1.5, 26, 20)
-        draw_text(cv, cx + 29, cy, f"{n}.", "SANSB", 9.5, RED)
+                    PANEL_LINE)
+        cv.rect(D(cx), D(cy + 1), D(27), D(21), IVORY)
+        cv.frame(D(cx), D(cy + 1), D(27), D(21), GOLD, thick=D(0.8))
+        draw_scene_clipped(cv, PICTOS[scene], cx + 0.5, cy + 1.5, 26,
+                           20)
+        draw_text(cv, cx + 29, cy, f"{n}.", "SANSB", 9.5, GOLD)
         tx = cx + 44
         draw_text(cv, tx, cy - 1, kicker + " · " + region, "SANSB",
                   7.5, REGION_COLOR[region])
@@ -493,35 +499,34 @@ def draw_also(cv, stories, x, y, w, h):
                 STATUS_COLOR[status])
         draw_text(cv, chip_x + 3.5, cy - 0.5, status, "SANSB", 7.5,
                   CHIP_INK)
-        draw_text(cv, tx, cy + 9, headline, "SANSB", 9.5, NAVY)
+        draw_text(cv, tx, cy + 9, headline, "SANSB", 9.5, IVORY)
         sx = draw_text(cv, tx, cy + 19, "SOURCE", "SANSB", 7.5,
-                       GOLD_DARK)
-        draw_text(cv, sx + 4, cy + 19, source, "SANSB", 7.5, NAVY2)
+                       GOLD)
+        draw_text(cv, sx + 4, cy + 19, source, "SANSB", 7.5, IVORY)
 
 
 def map_pin(cv, px, py, n):
-    cv.circle(D(px), D(py), D(6), NAVY)
-    cv.ring(D(px), D(py), D(6), GOLD, thick=D(1.1))
+    cv.circle(D(px), D(py), D(6), GOLD)
+    cv.ring(D(px), D(py), D(6), NAVY, thick=D(1.1))
     s = str(n)
     size = 8 if n < 10 else 7
     w = text_width(s, "SANSB", size)
-    draw_text(cv, px - w / 2, py - 4, s, "SANSB", size, IVORY)
+    draw_text(cv, px - w / 2, py - 4, s, "SANSB", size, NAVY)
 
 
 def draw_map_panel(cv, stories, x, y, w, h):
-    cv.rect(D(x), D(y), D(w), D(h), IVORY)
-    cv.frame(D(x), D(y), D(w), D(h), CARD_LINE, thick=D(1))
-    cv.rect(D(x), D(y), D(w), D(2.5), NAVY)
+    cv.rect(D(x), D(y), D(w), D(h), NAVY2)
+    cv.frame(D(x), D(y), D(w), D(h), GOLD, thick=D(1.2))
     draw_text(cv, x + 9, y + 7, "WHERE IT HAPPENED", "SANSB", 12.5,
-              NAVY, tracking=1.0)
+              GOLD, tracking=1.0)
     draw_right(cv, x + w - 9, y + 7, "pins = numbers", "SANS",
-               8.5, SLATE)
+               8.5, (170, 182, 200))
     draw_world_map(cv, x + 8, y + 26, w - 16, h - 64, stories, map_pin)
     ly = y + h - 32
     draw_text(cv, x + 9, ly, "Africa: no verified 4 Dec story.",
-              "SANS", 9, SLATE_DARK)
+              "SANS", 9, BODY_LIGHT)
     draw_text(cv, x + 9, ly + 12, "31 (NASA) has no single map pin.",
-              "SANS", 9, SLATE)
+              "SANS", 9, (170, 182, 200))
 
 
 def draw_region_bar(cv, y):
@@ -540,10 +545,10 @@ def draw_region_bar(cv, y):
 
 def draw_footer(cv):
     y = 961
-    cv.rect(D(14), D(y), D(996), D(30), (250, 240, 238))
+    cv.rect(D(14), D(y), D(996), D(30), NAVY2)
     cv.frame(D(14), D(y), D(996), D(30), RED, thick=D(1))
     draw_wrapped(cv, 22, y + 4, DATE_CHECK, "SANS", 9,
-                 (120, 44, 40), 980, 11.5, max_lines=2)
+                 (245, 200, 190), 980, 11.5, max_lines=2)
     ly = 995
     items = [
         ("OFFICIAL", "authority's own word"),
