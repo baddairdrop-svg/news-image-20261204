@@ -46,7 +46,7 @@ STORIES = [
      "A heavy lorry caught fire in the Jikeng Tunnel late "
      "on Friday, trapping vehicles in thick smoke. Officials "
      "confirmed 26 dead.",
-     "Why it matters: a deadly tunnel fire.",
+     "Lorry fire trapped vehicles in thick smoke late on Friday.",
      "CCTV · Fuding Emergency Bureau", "OFFICIAL",
      "tunnel", 120.2, 27.3),
     (5, 2, "MID-EAST", "Gaza", "GAZA · FORCE",
@@ -55,35 +55,35 @@ STORIES = [
      "international force should enter Gaza within 30 to "
      "60 days, with Palestinian police training in Egypt "
      "to begin very soon.",
-     "Why it matters: first dated entry window.",
+     "Police training in Egypt is to begin very soon, Mladenov said.",
      "Associated Press", "OFFICIAL", "gaza", 34.3, 31.3),
     (6, 2, "E. EUROPE", "Defence", "EU · UKRAINE",
      "EU Pays €1.79 Billion for Ukraine Defence",
      "The European Commission disbursed €1.79 billion on "
      "Friday for drones, ammunition and air defence under "
      "the €90 billion Ukraine Support Loan.",
-     "Why it matters: fresh funds for Kyiv.",
+     "Funds cover drones, ammunition and air defence for Kyiv.",
      "European Commission", "OFFICIAL", "eu", 4.4, 50.9),
     (7, 2, "W. EUROPE", "Sanctions", "FRANCE · FLEET",
      "Paris Agrees Tougher Shadow-Fleet Clampdown",
      "Diplomats from about 40 nations agreed in Paris on "
      "Friday to board, inspect and sanction more vessels "
      "in Russia's shadow fleet.",
-     "Why it matters: targets war oil revenue.",
+     "About 40 nations backed boarding and sanctions in Paris.",
      "Associated Press", "OFFICIAL", "fleet", 2.4, 48.9),
     (8, 2, "W. EUROPE", "Labour", "ITALY · STRIKE",
      "General Strike Stops Trains Across Italy",
      "A 24-hour general strike on Friday disrupted rail, "
      "air travel, schools and healthcare, with marches in "
      "Milan, Rome and Naples.",
-     "Why it matters: tests labour agenda.",
+     "Marches filled Milan, Rome and Naples during the stoppage.",
      "U.S. Embassy Rome", "CONFIRMED", "strike", 12.5, 41.9),
     (9, 2, "N. AMERICA", "Economy", "USA · JOBS",
      "US Payrolls Fall by 6,000 in November",
      "Employers shed 6,000 jobs in November against "
      "forecasts of a gain, the Labor Department reported "
      "on Friday. Unemployment eased to 4.0%.",
-     "Why it matters: sharpens growth debate.",
+     "The fall defied forecasts of a gain; jobless rate eased to 4.0%.",
      "U.S. Bureau of Labor Statistics", "OFFICIAL",
      "jobs", -77.0, 38.9),
     (10, 2, "N. AMERICA", "Law", "USA · COURT",
@@ -91,28 +91,28 @@ STORIES = [
      "Former national security adviser John Bolton was "
      "sentenced on Friday to six months for mishandling "
      "classified information, with a fine over $2 million.",
-     "Why it matters: rare senior-official term.",
+     "He also faces a fine of more than $2 million in the case.",
      "NPR", "OFFICIAL", "bolton", -76.8, 39.0),
     (11, 2, "SE ASIA", "Politics", "PHILIPPINES · SENATE",
      "Duterte Testifies as Defence Rests",
      "Vice President Sara Duterte took the stand on "
      "Friday in her impeachment trial, calling the process "
      "politicised. The defence then rested its case.",
-     "Why it matters: verdict could remove her.",
+     "She called the process politicised on the stand on Friday.",
      "Reuters", "CONFIRMED", "duterte", 121.0, 14.6),
     (12, 2, "E. ASIA", "Court", "S. KOREA · SEOUL",
      "Court Cuts Yoon Drone Sentence to 23 Years",
      "An appeals court on Friday reduced former President "
      "Yoon Suk Yeol's sentence from 30 to 23 years in the "
      "case over drone flights into Pyongyang.",
-     "Why it matters: reshapes accountability.",
+     "The court merged two charges into one offence on appeal.",
      "Reuters", "OFFICIAL", "yoon", 127.0, 37.6),
     (13, 2, "OCEANIA", "Weather", "AUSTRALIA · SYDNEY",
      "Sydney Bakes at 39°C in First Summer Heatwave",
      "Sydney reached 39 degrees on Friday in the first "
      "major heatwave of summer, after its warmest night "
      "in almost ten years. Fire bans were in place.",
-     "Why it matters: summer opens in heat.",
+     "It followed Sydney's warmest night in almost ten years.",
      "Reuters", "OFFICIAL", "sydney", 151.2, -33.9),
     (14, 3, "E. EUROPE", "War", "RUSSIA",
      "Ukraine says it hit Sverdlov explosives plant",
