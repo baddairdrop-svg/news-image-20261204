@@ -467,19 +467,22 @@ def draw_also(cv, stories, x, y, w, h):
     draw_right(cv, x + w - 9, y + 7, "31 more · each with its own "
                "pictogram", "SANS", 9.5, SLATE)
     col_w = (w - 18) / 3
-    rows = (len(stories) + 2) // 3
-    row_h = (h - 28) / rows
+    total = len(stories)
+    base = total // 3
+    counts = [base + 1 if c < total % 3 else base for c in range(3)]
+    starts = [0, counts[0], counts[0] + counts[1]]
     for i, story in enumerate(stories):
         n, tier, region, field, kicker, headline, summary, why, \
             source, status, scene, lon, lat = story
-        col = i // rows
-        row = i % rows
+        col = 0 if i < starts[1] else (1 if i < starts[2] else 2)
+        row = i - starts[col]
+        row_h = (h - 28) / counts[col]
         cx = x + 9 + col * col_w
         cy = y + 26 + row * row_h
         if row:
-            cv.rect(D(cx), D(cy - 1.2), D(col_w - 8), D(0.8),
+            cv.rect(D(cx), D(cy - 1.6), D(col_w - 8), D(0.8),
                     (228, 222, 204))
-        draw_scene_clipped(cv, PICTOS[scene], cx, cy + 1, 26, 20)
+        draw_scene_clipped(cv, PICTOS[scene], cx, cy + 1.5, 26, 20)
         draw_text(cv, cx + 29, cy, f"{n}.", "SANSB", 9.5, RED)
         tx = cx + 44
         draw_text(cv, tx, cy - 1, kicker + " · " + region, "SANSB",
@@ -490,10 +493,10 @@ def draw_also(cv, stories, x, y, w, h):
                 STATUS_COLOR[status])
         draw_text(cv, chip_x + 3.5, cy - 0.5, status, "SANSB", 7.5,
                   CHIP_INK)
-        draw_text(cv, tx, cy + 8.5, headline, "SANSB", 9.5, NAVY)
-        sx = draw_text(cv, tx, cy + 18, "SOURCE", "SANSB", 7.5,
+        draw_text(cv, tx, cy + 9, headline, "SANSB", 9.5, NAVY)
+        sx = draw_text(cv, tx, cy + 19, "SOURCE", "SANSB", 7.5,
                        GOLD_DARK)
-        draw_text(cv, sx + 4, cy + 18, source, "SANSB", 7.5, NAVY2)
+        draw_text(cv, sx + 4, cy + 19, source, "SANSB", 7.5, NAVY2)
 
 
 def map_pin(cv, px, py, n):
