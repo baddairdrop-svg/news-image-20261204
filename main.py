@@ -389,7 +389,8 @@ def draw_stats(cv):
 
 def draw_timeline(cv):
     x, y, w, h = 14, 134, 996, 16
-    cv.rect(D(x), D(y), D(w), D(h), NAVY)
+    cv.rect(D(x), D(y), D(w), D(h), NAVY2)
+    cv.frame(D(x), D(y), D(w), D(h), GOLD, thick=D(1))
     tx = draw_text(cv, x + 9, y + 3.5, "FRIDAY IN UTC", "SANSB", 9.5,
                    GOLD, tracking=1.0)
     items = ("04:30 RBI rate rise", "04:50 Papua toll announced",
@@ -550,16 +551,17 @@ def draw_footer(cv):
     for status, meaning in items:
         cx += status_chip(cv, cx, ly, status, size=9.5) + 5
         cx = draw_text(cv, cx, ly + 2, meaning, "SANS", 9.5,
-                       SLATE_DARK)
+                       (213, 220, 232))
         cx += 18
     draw_right(cv, 1010, ly + 2,
                "All 31 dated Fri 4 Dec 2026 · original drawings, "
                "not photos",
-               "SANS", 9.5, SLATE)
+               "SANS", 9.5, GOLD)
 
 
 def main():
-    cv = Canvas(CW, CH, PAPER)
+    cv = Canvas(CW, CH, NAVY)
+    cv.frame(D(6), D(6), D(1012), D(1012), GOLD, thick=D(2))
     draw_masthead(cv)
     draw_stats(cv)
     draw_timeline(cv)
