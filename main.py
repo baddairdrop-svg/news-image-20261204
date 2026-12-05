@@ -427,9 +427,9 @@ def draw_grid_card(cv, story, x, y, w, h):
     n, tier, region, field, kicker, headline, summary, why, \
         source, status, scene, lon, lat = story
     card_shell(cv, x, y, w, h)
-    draw_scene_clipped(cv, SCENES[scene], x + 3, y + 4, w - 6, 32)
+    draw_scene_clipped(cv, SCENES[scene], x + 3, y + 4, w - 6, 30)
     num_badge(cv, x + 13, y + 14, n, r=9)
-    ty = y + 40
+    ty = y + 38
     draw_text(cv, x + 7, ty, kicker, "SANSB", 9,
               REGION_COLOR[region], tracking=0.4)
     sw = text_width(status, "SANSB", 7.5) + 8
@@ -440,9 +440,9 @@ def draw_grid_card(cv, story, x, y, w, h):
     ty += 12
     ty = draw_wrapped(cv, x + 7, ty, headline, "SERIFB", 11.5, NAVY,
                       w - 14, 13.5, max_lines=2)
-    ty = draw_wrapped(cv, x + 7, ty + 1, why, "SANS", 8.5,
-                      SLATE_DARK, w - 14, 10.5, max_lines=2)
-    draw_source_block(cv, x + 7, y + h - 24, source, 7.5, 10, 9.5)
+    ty = draw_wrapped(cv, x + 7, ty + 1, why, "SANS", 9.5,
+                      NAVY2, w - 14, 11.5, max_lines=2)
+    draw_source_block(cv, x + 7, y + h - 21, source, 7.5, 10, 9.5)
 
 
 def draw_also(cv, stories, x, y, w, h):
@@ -563,7 +563,7 @@ def main():
     for i, story in enumerate(grid):
         row, col = divmod(i, 5)
         draw_grid_card(cv, story, 14 + col * (gw + 9),
-                       378 + row * 124, gw, 118)
+                       376 + row * 124, gw, 124)
 
     draw_map_panel(cv, STORIES, 14, 624, 300, 316)
     draw_also(cv, also, 322, 624, 688, 316)
