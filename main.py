@@ -440,9 +440,9 @@ def draw_grid_card(cv, story, x, y, w, h):
     n, tier, region, field, kicker, headline, summary, why, \
         source, status, scene, lon, lat = story
     card_shell(cv, x, y, w, h)
-    draw_scene_clipped(cv, SCENES[scene], x + 3, y + 4, w - 6, 28)
-    num_badge(cv, x + 13, y + 13, n, r=9)
-    ty = y + 36
+    draw_scene_clipped(cv, SCENES[scene], x + 3, y + 4, w - 6, 26)
+    num_badge(cv, x + 13, y + 12, n, r=9)
+    ty = y + 34
     draw_text(cv, x + 7, ty, kicker, "SANSB", 9,
               REGION_COLOR[region], tracking=0.4)
     sw = text_width(status, "SANSB", 7.5) + 8
@@ -468,20 +468,20 @@ def draw_also(cv, stories, x, y, w, h):
                "pictogram", "SANS", 9.5, SLATE)
     col_w = (w - 18) / 3
     rows = (len(stories) + 2) // 3
-    row_h = (h - 30) / rows
+    row_h = (h - 28) / rows
     for i, story in enumerate(stories):
         n, tier, region, field, kicker, headline, summary, why, \
             source, status, scene, lon, lat = story
         col = i // rows
         row = i % rows
         cx = x + 9 + col * col_w
-        cy = y + 27 + row * row_h
+        cy = y + 26 + row * row_h
         if row:
-            cv.rect(D(cx), D(cy - 2.5), D(col_w - 8), D(0.8),
+            cv.rect(D(cx), D(cy - 1.2), D(col_w - 8), D(0.8),
                     (228, 222, 204))
         draw_scene_clipped(cv, PICTOS[scene], cx, cy + 1, 26, 20)
-        draw_text(cv, cx + 30, cy, f"{n}.", "SANSB", 9.5, RED)
-        tx = cx + 46
+        draw_text(cv, cx + 29, cy, f"{n}.", "SANSB", 9.5, RED)
+        tx = cx + 44
         draw_text(cv, tx, cy - 1, kicker + " · " + region, "SANSB",
                   7.5, REGION_COLOR[region])
         sw = text_width(status, "SANSB", 7.5) + 8
@@ -490,10 +490,10 @@ def draw_also(cv, stories, x, y, w, h):
                 STATUS_COLOR[status])
         draw_text(cv, chip_x + 3.5, cy - 0.5, status, "SANSB", 7.5,
                   CHIP_INK)
-        draw_text(cv, tx, cy + 9, headline, "SANSB", 9.5, NAVY)
-        sx = draw_text(cv, tx, cy + 19, "SOURCE", "SANSB", 7,
+        draw_text(cv, tx, cy + 8.5, headline, "SANSB", 9.5, NAVY)
+        sx = draw_text(cv, tx, cy + 18, "SOURCE", "SANSB", 7.5,
                        GOLD_DARK)
-        draw_text(cv, sx + 4, cy + 19, source, "SANSB", 7, NAVY2)
+        draw_text(cv, sx + 4, cy + 18, source, "SANSB", 7.5, NAVY2)
 
 
 def map_pin(cv, px, py, n):
@@ -579,10 +579,10 @@ def main():
     for i, story in enumerate(grid):
         row, col = divmod(i, 5)
         draw_grid_card(cv, story, 14 + col * (gw + 9),
-                       376 + row * 120, gw, 120)
+                       376 + row * 118, gw, 118)
 
-    draw_map_panel(cv, STORIES, 14, 616, 252, 324)
-    draw_also(cv, also, 274, 616, 736, 324)
+    draw_map_panel(cv, STORIES, 14, 612, 252, 330)
+    draw_also(cv, also, 274, 612, 736, 330)
     draw_region_bar(cv, 944)
     draw_footer(cv)
 
