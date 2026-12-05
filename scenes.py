@@ -139,6 +139,16 @@ def scene_kyiv(cv, x, y, w, h):
     cloud_puffs(cv, x + w * 0.33, y + h * 0.7, h * 0.12)
     for lx in (0.1, 0.22, 0.58, 0.72, 0.9):
         halo(cv, x + w * lx, y + h * 0.9, h * 0.05, (255, 208, 115))
+    for stx, sty in ((0.08, 0.1), (0.3, 0.16), (0.55, 0.06),
+                     (0.66, 0.2), (0.93, 0.08)):
+        cv.circle(D(x + w * stx), D(y + h * sty), D(0.8),
+                  (220, 228, 245))
+    tower_block(cv, x + w * 0.46, y + h * 0.44, w * 0.1, h * 0.48,
+                (26, 34, 58))
+    cloud_puffs(cv, x + w * 0.78, y + h * 0.52, h * 0.1,
+                rgb=(58, 60, 78))
+    cv.poly([(D(x), D(y + h * 0.98)), (D(x + w * 0.2), D(y + h * 0.9)),
+             (D(x + w * 0.34), D(y + h * 0.98))], (12, 17, 32))
     cv.rect(D(x), D(y + h * 0.92), D(w), D(h * 0.08), (16, 22, 40))
 
 
@@ -178,6 +188,23 @@ def scene_rbi(cv, x, y, w, h):
             D(h * 0.03), (46, 140, 80))
     for px in (0.16, 0.22, 0.48):
         person(cv, x + w * px, base, h * 0.2, (40, 44, 56))
+    cloud_puffs(cv, x + w * 0.2, y + h * 0.12, h * 0.09,
+                rgb=(248, 248, 244))
+    cloud_puffs(cv, x + w * 0.62, y + h * 0.08, h * 0.07,
+                rgb=(248, 248, 244))
+    for bx, by in ((0.44, 0.1), (0.5, 0.14), (0.56, 0.09)):
+        cv.line(D(x + w * bx), D(y + h * by), D(x + w * (bx + 0.02)),
+                D(y + h * (by - 0.02)), (70, 80, 96), thick=D(0.9))
+        cv.line(D(x + w * (bx + 0.02)), D(y + h * (by - 0.02)),
+                D(x + w * (bx + 0.04)), D(y + h * by), (70, 80, 96),
+                thick=D(0.9))
+    for tx in (0.04, 0.58):
+        cv.rect(D(x + w * tx), D(base - h * 0.14), D(w * 0.012),
+                D(h * 0.14), (96, 74, 52))
+        cv.circle(D(x + w * tx + w * 0.006), D(base - h * 0.18),
+                  D(h * 0.07), (74, 140, 88))
+    cv.rect(D(x + w * 0.1), D(base - h * 0.03), D(w * 0.44),
+            D(h * 0.03), (206, 198, 182))
     cv.rect(D(x), D(base), D(w), D(h * 0.1), (150, 128, 84))
 
 
@@ -208,6 +235,20 @@ def scene_papua(cv, x, y, w, h):
              roof=(110, 130, 160))
     for fx in (0.6, 0.66):
         person(cv, x + w * fx, y + h * 0.9, h * 0.24, (32, 36, 44))
+    cv.circle(D(x + w * 0.88), D(y + h * 0.12), D(h * 0.09),
+              (250, 214, 110))
+    cloud_puffs(cv, x + w * 0.3, y + h * 0.3, h * 0.09,
+                rgb=(120, 118, 112))
+    for bx, by in ((0.6, 0.1), (0.66, 0.14)):
+        cv.line(D(x + w * bx), D(y + h * by), D(x + w * (bx + 0.02)),
+                D(y + h * (by - 0.02)), (60, 70, 80), thick=D(0.9))
+        cv.line(D(x + w * (bx + 0.02)), D(y + h * (by - 0.02)),
+                D(x + w * (bx + 0.04)), D(y + h * by), (60, 70, 80),
+                thick=D(0.9))
+    cv.poly([(D(x + w * 0.44), D(y + h * 0.98)),
+             (D(x + w * 0.56), D(y + h * 0.84)),
+             (D(x + w * 0.6), D(y + h * 0.84)),
+             (D(x + w * 0.52), D(y + h * 0.98))], (122, 106, 78))
 
 
 # ------------------------- card scenes -------------------------
@@ -224,6 +265,13 @@ def scene_tunnel(cv, x, y, w, h):
     fire_core(cv, x + w * 0.5, y + h * 0.62, h * 0.2)
     cloud_puffs(cv, x + w * 0.5, y + h * 0.38, h * 0.22,
                 rgb=(70, 72, 84))
+    cv.rect(D(x + w * 0.2), D(y + h * 0.72), D(w * 0.1), D(h * 0.1),
+            (60, 64, 78))
+    halo(cv, x + w * 0.24, y + h * 0.76, h * 0.05, (255, 220, 130))
+    halo(cv, x + w * 0.76, y + h * 0.76, h * 0.05, (255, 120, 80))
+    for rx in (0.12, 0.84):
+        cv.line(D(x + w * rx), D(y + h * 0.2), D(x + w * (rx + 0.06)),
+                D(y + h * 0.34), (80, 94, 88), thick=D(1))
     cv.rect(D(x), D(y + h * 0.9), D(w), D(h * 0.1), (40, 42, 50))
     cv.line(D(x + w * 0.1), D(y + h * 0.95), D(x + w * 0.9),
             D(y + h * 0.95), (240, 220, 130), thick=D(1.2))
@@ -250,6 +298,24 @@ def scene_gaza(cv, x, y, w, h):
     cv.poly([(D(x + w * 0.625), D(y + h * 0.3)),
              (D(x + w * 0.74), D(y + h * 0.35)),
              (D(x + w * 0.625), D(y + h * 0.42))], (70, 150, 90))
+    for wave in range(2):
+        wy = y + h * (0.8 + wave * 0.08)
+        for seg in range(3):
+            sx = x + w * (0.04 + seg * 0.16)
+            cv.line(D(sx), D(wy), D(sx + w * 0.08), D(wy),
+                    (190, 224, 238), thick=D(1))
+    cv.poly([(D(x + w * 0.38), D(y + h * 0.66)),
+             (D(x + w * 0.5), D(y + h * 0.66)),
+             (D(x + w * 0.47), D(y + h * 0.73)),
+             (D(x + w * 0.4), D(y + h * 0.73))], (52, 66, 88))
+    cloud_puffs(cv, x + w * 0.24, y + h * 0.14, h * 0.08,
+                rgb=(250, 248, 240))
+    for bx, by in ((0.5, 0.12), (0.56, 0.16)):
+        cv.line(D(x + w * bx), D(y + h * by), D(x + w * (bx + 0.02)),
+                D(y + h * (by - 0.02)), (80, 96, 110), thick=D(0.9))
+        cv.line(D(x + w * (bx + 0.02)), D(y + h * (by - 0.02)),
+                D(x + w * (bx + 0.04)), D(y + h * by), (80, 96, 110),
+                thick=D(0.9))
 
 
 def scene_eu(cv, x, y, w, h):
@@ -272,6 +338,14 @@ def scene_eu(cv, x, y, w, h):
     for i, fx in enumerate((0.08, 0.2, 0.32)):
         person(cv, x + w * (0.62 + fx * 0.4), y + h * 0.92, h * 0.22,
                (232, 236, 242))
+    for bx, bh in ((0.02, 0.3), (0.1, 0.42), (0.88, 0.36)):
+        cv.rect(D(x + w * bx), D(y + h * (1 - bh)), D(w * 0.06),
+                D(h * bh), (24, 40, 78))
+    for stx, sty in ((0.06, 0.08), (0.2, 0.05), (0.9, 0.1),
+                     (0.95, 0.2)):
+        cv.circle(D(x + w * stx), D(y + h * sty), D(0.8),
+                  (210, 224, 248))
+    cv.rect(D(x), D(y + h * 0.94), D(w), D(h * 0.06), (20, 34, 66))
 
 
 def scene_fleet(cv, x, y, w, h):
@@ -300,6 +374,20 @@ def scene_fleet(cv, x, y, w, h):
             sx = x + w * (0.05 + seg * 0.16)
             cv.line(D(sx), D(wy), D(sx + w * 0.08), D(wy),
                     (190, 220, 236), thick=D(1))
+    cloud_puffs(cv, x + w * 0.18, y + h * 0.12, h * 0.08,
+                rgb=(250, 250, 246))
+    cv.line(D(x + w * 0.08), D(y + h * 0.62), D(x + w * 0.08),
+            D(y + h * 0.3), (70, 78, 92), thick=D(1.4))
+    cv.line(D(x + w * 0.08), D(y + h * 0.3), D(x + w * 0.24),
+            D(y + h * 0.3), (70, 78, 92), thick=D(1.4))
+    cv.line(D(x + w * 0.24), D(y + h * 0.3), D(x + w * 0.24),
+            D(y + h * 0.44), (70, 78, 92), thick=D(0.9))
+    for bx, by in ((0.55, 0.1), (0.62, 0.14)):
+        cv.line(D(x + w * bx), D(y + h * by), D(x + w * (bx + 0.02)),
+                D(y + h * (by - 0.02)), (80, 96, 110), thick=D(0.9))
+        cv.line(D(x + w * (bx + 0.02)), D(y + h * (by - 0.02)),
+                D(x + w * (bx + 0.04)), D(y + h * by), (80, 96, 110),
+                thick=D(0.9))
 
 
 def scene_strike(cv, x, y, w, h):
@@ -321,6 +409,16 @@ def scene_strike(cv, x, y, w, h):
                 D(w * 0.07), D(h * 0.16), (246, 244, 238))
         cv.line(D(x + w * fx), D(y + h * 0.54), D(x + w * fx),
                 D(y + h * 0.66), (120, 100, 70), thick=D(1))
+    cv.poly([(D(x + w * 0.04), D(y + h * 0.3)),
+             (D(x + w * 0.4), D(y + h * 0.18)),
+             (D(x + w * 0.76), D(y + h * 0.3))], (96, 104, 116))
+    cv.circle(D(x + w * 0.4), D(y + h * 0.36), D(h * 0.06),
+              (246, 244, 238))
+    cv.line(D(x + w * 0.4), D(y + h * 0.36), D(x + w * 0.4),
+            D(y + h * 0.32), (60, 64, 74), thick=D(1))
+    cv.line(D(x + w * 0.4), D(y + h * 0.36), D(x + w * 0.43),
+            D(y + h * 0.37), (60, 64, 74), thick=D(1))
+    person(cv, x + w * 0.72, y + h * 0.8, h * 0.3, (90, 60, 60))
 
 
 def scene_jobs(cv, x, y, w, h):
@@ -343,6 +441,12 @@ def scene_jobs(cv, x, y, w, h):
         gy = y + h * (0.2 + i * 0.17)
         cv.line(D(x + w * 0.08), D(gy), D(x + w * 0.95), D(gy),
                 (210, 218, 228), thick=D(0.8))
+    for bx, bh in ((0.02, 0.2), (0.94, 0.26)):
+        cv.rect(D(x + w * bx), D(base - h * bh), D(w * 0.04),
+                D(h * bh), (206, 216, 230))
+    person(cv, x + w * 0.88, base, h * 0.3, (90, 96, 110))
+    cv.circle(D(x + w * 0.3), D(base - h * 0.72), D(h * 0.035),
+              (184, 58, 50))
 
 
 def scene_bolton(cv, x, y, w, h):
@@ -362,6 +466,16 @@ def scene_bolton(cv, x, y, w, h):
                 D(y + h * 0.58), (150, 116, 60), thick=D(1))
         cv.ellipse(D(px), D(y + h * 0.6), D(w * 0.06), D(h * 0.03),
                    (214, 180, 92))
+    cv.rect(D(x + w * 0.48), D(y + h * 0.04), D(1.4), D(h * 0.1),
+            (90, 90, 90))
+    cv.rect(D(x + w * 0.485), D(y + h * 0.04), D(w * 0.09),
+            D(h * 0.025), (184, 58, 50))
+    cv.rect(D(x + w * 0.485), D(y + h * 0.065), D(w * 0.09),
+            D(h * 0.025), (246, 246, 242))
+    cv.rect(D(x + w * 0.485), D(y + h * 0.09), D(w * 0.09),
+            D(h * 0.025), (52, 104, 186))
+    cv.rect(D(x + w * 0.2), D(y + h * 0.84), D(w * 0.6), D(h * 0.04),
+            (196, 188, 168))
     cv.rect(D(x), D(y + h * 0.88), D(w), D(h * 0.12), (150, 138, 116))
 
 
@@ -381,6 +495,15 @@ def scene_duterte(cv, x, y, w, h):
               (246, 228, 170))
     cv.rect(D(x + w * 0.36), D(y + h * 0.62), D(w * 0.28), D(h * 0.05),
             (246, 244, 238))
+    cv.rect(D(x + w * 0.14), D(y + h * 0.63), D(w * 0.1), D(h * 0.04),
+            (246, 244, 238))
+    cv.rect(D(x + w * 0.78), D(y + h * 0.63), D(w * 0.08), D(h * 0.04),
+            (246, 244, 238))
+    for fx in (0.12, 0.3, 0.7, 0.88):
+        cv.circle(D(x + w * fx), D(y + h * 0.94), D(h * 0.055),
+                  (36, 30, 38))
+        cv.rect(D(x + w * fx - w * 0.03), D(y + h * 0.97),
+                D(w * 0.06), D(h * 0.05), (36, 30, 38))
 
 
 def scene_yoon(cv, x, y, w, h):
@@ -402,6 +525,20 @@ def scene_yoon(cv, x, y, w, h):
               (184, 58, 50))
     ridge(cv, x + w * 0.55, y + h * 0.62, w * 0.45, h * 0.3,
           (96, 128, 96), seed=6)
+    cloud_puffs(cv, x + w * 0.66, y + h * 0.12, h * 0.08,
+                rgb=(250, 250, 246))
+    dx2, dy2 = x + w * 0.62, y + h * 0.2
+    cv.rect(D(dx2 - w * 0.04), D(dy2), D(w * 0.08), D(h * 0.05),
+            (90, 100, 116))
+    for ox, oy in ((-0.05, -0.03), (0.05, -0.03), (-0.05, 0.05),
+                   (0.05, 0.05)):
+        cv.circle(D(dx2 + w * ox), D(dy2 + h * oy), D(h * 0.028),
+                  (90, 100, 116))
+    for tx in (0.6, 0.92):
+        cv.rect(D(x + w * tx), D(y + h * 0.8), D(w * 0.012),
+                D(h * 0.1), (96, 74, 52))
+        cv.circle(D(x + w * tx + w * 0.006), D(y + h * 0.77),
+                  D(h * 0.06), (74, 140, 88))
     cv.rect(D(x), D(y + h * 0.9), D(w), D(h * 0.1), (140, 132, 114))
 
 
@@ -425,6 +562,19 @@ def scene_sydney(cv, x, y, w, h):
     cv.circle(D(tx), D(y + h * 0.8), D(h * 0.09), (184, 58, 50))
     cv.rect(D(tx - w * 0.012), D(y + h * 0.3), D(w * 0.024),
             D(h * 0.46), (184, 58, 50))
+    cloud_puffs(cv, x + w * 0.55, y + h * 0.12, h * 0.07,
+                rgb=(252, 250, 246))
+    for seg in range(5):
+        sx = x + w * (0.06 + seg * 0.18)
+        cv.line(D(sx), D(y + h * 0.95), D(sx + w * 0.09),
+                D(y + h * 0.95), (170, 210, 232), thick=D(1))
+    cv.poly([(D(x + w * 0.8), D(y + h * 0.92)),
+             (D(x + w * 0.94), D(y + h * 0.92)),
+             (D(x + w * 0.91), D(y + h * 0.97)),
+             (D(x + w * 0.83), D(y + h * 0.97))], (246, 246, 242))
+    for hx in (0.44, 0.58, 0.72):
+        cv.line(D(x + w * hx), D(y + h * 0.88), D(x + w * hx),
+                D(y + h * 0.8), (255, 220, 160), thick=D(0.8))
     cv.rect(D(x), D(y + h * 0.9), D(w), D(h * 0.1), (64, 116, 150))
 
 
